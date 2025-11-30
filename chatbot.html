@@ -17,6 +17,7 @@
 
       function ChatInput({chatMessages, setChatMessages}) {
         const [inputText, setInputText] = React.useState('');
+        const [isLoading, setIsLoading] = React.useState(false);
 
         function saveInputText(event){
           if (event.type === 'change'){
@@ -25,7 +26,7 @@
           }
 
           if (event.type === 'keydown'){
-            if (event.key === 'Enter'){
+            if (event.key === 'Enter' && !isLoading){
               sendMessage();
             }else if (event.key === 'Escape'){
               setInputText('');
@@ -36,6 +37,8 @@
         }
 
         async function sendMessage(){
+          if (isLoading) return;
+
           const newChatMessages = [
             ...chatMessages,
             {
@@ -53,7 +56,9 @@
           setChatMessages(newChatMessages);
           setInputText('');
 
+          setIsLoading(true);
           const response = await Chatbot.getResponseAsync(inputText);
+
           newChatMessages.pop();
 
           setChatMessages([
@@ -64,7 +69,8 @@
               id: crypto.randomUUID()
             }
           ]);
-          
+
+          setIsLoading(false);
         }
 
         return (
@@ -76,9 +82,10 @@
               onKeyDown={saveInputText}
               value={inputText}
             />
-            <button
-              onClick={sendMessage}
-            >Send</button>
+            
+            <button onClick={sendMessage}>
+              Send
+            </button>
           </>
         );
       }
