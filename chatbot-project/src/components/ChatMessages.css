@@ -1,0 +1,12 @@
+.chat-messages-container{
+  flex-grow: 1;
+  margin-top: 20px;
+  overflow: scroll;
+  scrollbar-width: none;
+  min-height: 0; /*best practise for scrolling*/
+}
+
+.welcome-message{
+  color: gray;
+  text-align: center;
+}
