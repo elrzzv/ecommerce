@@ -1,10 +1,12 @@
 import Header from '../components/Header';
 import './HomePage.css';
 
-function HomePage(){
-  return(
+function HomePage() {
+  return (
     <>
       <title>Ecommerce Project</title>
+      <link rel="icon" type="image/svg+xml" href="/icons/home-favicon.png" />
+
 
       <Header />
 
