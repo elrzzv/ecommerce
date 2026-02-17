@@ -4,17 +4,19 @@ import Header from '../../components/Header';
 import './HomePage.css';
 import { ProductsGrid } from './ProductsGrid';
 
-function HomePage({cart}) {
+function HomePage({ cart }) {
 
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    //shortcut url from 'http://localhost:3000/api/cart-items' (see in vite.config)
-    axios.get('/api/products')
-      .then((response) => {
-        setProducts(response.data);
-      })
-  }, [])
+    const getHomeData = async () => {
+      //shortcut url from 'http://localhost:3000/api/cart-items' (see in vite.config)
+      const response = await axios.get('/api/products');
+      setProducts(response.data);
+    }
+
+    getHomeData();
+  }, []);
 
   return (
     <>
@@ -22,7 +24,7 @@ function HomePage({cart}) {
       <link rel="icon" type="image/svg+xml" href="/icons/home-favicon.png" />
 
 
-      <Header cart={cart}/>
+      <Header cart={cart} />
 
       <div className="home-page">
         <ProductsGrid products={products} />
