@@ -1,7 +1,11 @@
 import { Link } from 'react-router'
 import './CheckoutHeader.css'
 
-function CheckoutHeader() {
+function CheckoutHeader({ cart }) {
+
+  let totalItems = 0;
+  cart.forEach(item => {totalItems += item.quantity});
+
   return (
     <div className="checkout-header">
       <div className="header-content">
@@ -14,7 +18,7 @@ function CheckoutHeader() {
 
         <div className="checkout-header-middle-section">
           Checkout (<Link className="return-to-home-link"
-            to="/">3 items</Link>)
+            to="/">{totalItems} items</Link>)
         </div>
 
         <div className="checkout-header-right-section">

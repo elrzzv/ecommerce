@@ -1,9 +1,9 @@
 import Header from "../components/Header"
 
-function NotFoundPage() {
+function NotFoundPage({ cart }) {
   return (
     <>
-      <Header />
+      <Header cart={cart} />
       <div>
         404. Page not found
       </div>
