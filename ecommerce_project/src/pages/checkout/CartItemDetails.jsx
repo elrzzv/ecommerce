@@ -12,14 +12,19 @@ export function CartItemDetails({ cartItem, loadCart }) {
     await loadCart();
   }
 
-  const setUpdate = async() => {
-    isUpdateQuantity && await axios.put(`/api/cart-items/${cartItem.productId}`, {quantity});
+  const setUpdate = async () => {
+    isUpdateQuantity && await axios.put(`/api/cart-items/${cartItem.productId}`, { quantity });
     setIsUpdateQuantity(!isUpdateQuantity);
     await loadCart();
   }
 
   const updateQuantity = (event) => {
     setQuantity(Number(event.target.value));
+    if (event.key === 'Enter') setUpdate();
+    if (event.key === 'Escape') {
+      setQuantity(cartItem.quantity);
+      setIsUpdateQuantity(false);
+    };
   }
 
   return (<>
@@ -37,15 +42,17 @@ export function CartItemDetails({ cartItem, loadCart }) {
         <span>
           Quantity:
           <input type="text" className="quantity-input"
-            style={{ opacity: isUpdateQuantity ? 1 : 0 }} 
-            value={quantity} onChange={updateQuantity} />
+            style={{ opacity: isUpdateQuantity ? 1 : 0 }}
+            value={quantity}
+            onChange={updateQuantity}
+            onKeyDown={updateQuantity} />
           <span className="quantity-label"
             style={{ opacity: isUpdateQuantity ? 0 : 1 }}>
             {quantity}
           </span>
         </span>
         <span className="update-quantity-link link-primary"
-          onClick={setUpdate} >
+          onClick={setUpdate}>
           Update
         </span>
         <span className="delete-quantity-link link-primary"
