@@ -1,11 +1,25 @@
+import { useState } from "react"
 import axios from "axios"
 import { formatMoney } from "../../utils/money"
 
 export function CartItemDetails({ cartItem, loadCart }) {
 
+  const [isUpdateQuantity, setIsUpdateQuantity] = useState(false);
+  const [quantity, setQuantity] = useState(cartItem.quantity);
+
   const deleteCartItem = async () => {
     await axios.delete(`/api/cart-items/${cartItem.productId}`)
     await loadCart();
+  }
+
+  const setUpdate = async() => {
+    isUpdateQuantity && await axios.put(`/api/cart-items/${cartItem.productId}`, {quantity});
+    setIsUpdateQuantity(!isUpdateQuantity);
+    await loadCart();
+  }
+
+  const updateQuantity = (event) => {
+    setQuantity(Number(event.target.value));
   }
 
   return (<>
@@ -21,9 +35,17 @@ export function CartItemDetails({ cartItem, loadCart }) {
       </div>
       <div className="product-quantity">
         <span>
-          Quantity: <span className="quantity-label">{cartItem.quantity}</span>
+          Quantity:
+          <input type="text" className="quantity-input"
+            style={{ opacity: isUpdateQuantity ? 1 : 0 }} 
+            value={quantity} onChange={updateQuantity} />
+          <span className="quantity-label"
+            style={{ opacity: isUpdateQuantity ? 0 : 1 }}>
+            {quantity}
+          </span>
         </span>
-        <span className="update-quantity-link link-primary">
+        <span className="update-quantity-link link-primary"
+          onClick={setUpdate} >
           Update
         </span>
         <span className="delete-quantity-link link-primary"
