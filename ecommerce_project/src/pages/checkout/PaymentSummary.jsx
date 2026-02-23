@@ -19,35 +19,40 @@ export function PaymentSummary({ paymentSummary, loadCart }) {
       </div>
 
       {paymentSummary && (<>
-        <div className="payment-summary-row">
+        <div className="payment-summary-row"
+          data-testid="items-cost">
           <div>Items ({paymentSummary.totalItems}):</div>
           <div className="payment-summary-money">
             {formatMoney(paymentSummary.productCostCents)}
           </div>
         </div>
 
-        <div className="payment-summary-row">
+        <div className="payment-summary-row"
+          data-testid="shipping-cost">
           <div>Shipping &amp; handling:</div>
           <div className="payment-summary-money">
             {formatMoney(paymentSummary.shippingCostCents)}
           </div>
         </div>
 
-        <div className="payment-summary-row subtotal-row">
+        <div className="payment-summary-row subtotal-row"
+          data-testid="before-tax-cost">
           <div>Total before tax:</div>
           <div className="payment-summary-money">
             {formatMoney(paymentSummary.totalCostBeforeTaxCents)}
           </div>
         </div>
 
-        <div className="payment-summary-row">
+        <div className="payment-summary-row"
+          data-testid="tax-cost">
           <div>Estimated tax (10%):</div>
           <div className="payment-summary-money">
             {formatMoney(paymentSummary.taxCents)}
           </div>
         </div>
 
-        <div className="payment-summary-row total-row">
+        <div className="payment-summary-row total-row"
+          data-testid="total-cost">
           <div>Order total:</div>
           <div className="payment-summary-money">
             {formatMoney(paymentSummary.totalCostCents)}
@@ -55,6 +60,7 @@ export function PaymentSummary({ paymentSummary, loadCart }) {
         </div>
 
         <button className="place-order-button button-primary"
+          data-testid="place-order-button"
           onClick={ createOrder }>
           Place your order
         </button>

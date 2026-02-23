@@ -46,7 +46,7 @@ describe('HomePage component', () => {
     })
   });
 
-  it('displays the products correct', async() => {
+  it('displays the products correct', async () => {
     render(
       <MemoryRouter>
         <HomePage cart={[]} loadCart={loadCart} />
@@ -66,5 +66,71 @@ describe('HomePage component', () => {
       within(productContainers[1])
         .getByText('Intermediate Size Basketball')
     ).toBeInTheDocument();
-  })
+  });
+
+  it('add to cart button', async () => {
+    render(
+      <MemoryRouter>
+        <HomePage cart={[]} loadCart={loadCart} />
+      </MemoryRouter>
+    );
+
+    const user = userEvent.setup();
+    const productContainers = await screen.findAllByTestId('product-container');
+
+    const buttonFirst = within(productContainers[0]).getByTestId('add-to-cart-button');
+    await user.click(buttonFirst);
+
+    const buttonSecond = within(productContainers[1]).getByTestId('add-to-cart-button');
+    await user.click(buttonSecond);
+
+    expect(axios.post).toHaveBeenCalledTimes(2);
+    expect(axios.post).toHaveBeenNthCalledWith(1,
+      '/api/cart-items',
+      {
+        productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+        quantity: 1
+      }
+    );
+    expect(axios.post).toHaveBeenNthCalledWith(2,
+      '/api/cart-items',
+      {
+        productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+        quantity: 1
+      }
+    );
+    expect(loadCart).toHaveBeenCalledTimes(2);
+    
+    //we'll change quantity:
+
+    const quantitySelectorElementFirst = within(productContainers[0])
+      .getByTestId('product-quantity-selector');
+    const quantitySelectorElementSecond = within(productContainers[1])
+      .getByTestId('product-quantity-selector');
+
+    await user.selectOptions(quantitySelectorElementFirst, '3');
+    expect(quantitySelectorElementFirst).toHaveValue('3');
+    await user.selectOptions(quantitySelectorElementSecond, '2');
+    expect(quantitySelectorElementSecond).toHaveValue('2');
+
+    await user.click(buttonFirst);
+    await user.click(buttonSecond);
+
+    expect(axios.post).toHaveBeenCalledTimes(4);
+    expect(axios.post).toHaveBeenNthCalledWith(3,
+      '/api/cart-items',
+      {
+        productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+        quantity: 3
+      }
+    );
+    expect(axios.post).toHaveBeenNthCalledWith(4,
+      '/api/cart-items',
+      {
+        productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+        quantity: 2
+      }
+    );
+
+  });
 })

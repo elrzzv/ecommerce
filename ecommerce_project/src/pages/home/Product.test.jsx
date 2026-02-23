@@ -9,6 +9,7 @@ vi.mock('axios');
 describe('Product compotent', () => {
   let product;
   let loadCart;
+  let user;
 
   beforeEach(() => {
     product = {
@@ -24,6 +25,7 @@ describe('Product compotent', () => {
     }
 
     loadCart = vi.fn();
+    user = userEvent.setup();
   });
 
   it('displays the product detail correctly', () => {
@@ -66,4 +68,27 @@ describe('Product compotent', () => {
 
     expect(loadCart).toHaveBeenCalled();
   });
+
+  it('select quantity', async() => {
+    render(<Product product={product} loadCart={loadCart} />);
+
+    const quantitySelectorElement = screen.getByTestId('product-quantity-selector');
+
+    expect(quantitySelectorElement).toHaveValue('1');
+
+    await user.selectOptions(quantitySelectorElement, '3');
+    expect(quantitySelectorElement).toHaveValue('3');
+
+    const addToCartButton = screen.getByTestId('add-to-cart-button');
+    await user.click(addToCartButton);
+    expect(axios.post).toHaveBeenCalledWith(
+      '/api/cart-items',
+      {
+        productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+        quantity: 3
+      }
+    );
+    expect(loadCart).toHaveBeenCalled();
+
+  })
 });
