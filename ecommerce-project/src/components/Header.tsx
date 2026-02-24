@@ -3,7 +3,15 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { NavLink } from 'react-router'
 import './Header.css'
 
-function Header({ cart }) {
+type HeaderProps = {
+  cart: {
+    productId: string;
+    quantity: number;
+    deliveryOptionId: string;
+  }[];
+}
+
+function Header({ cart }: HeaderProps) {
 
   const [searchParams] = useSearchParams();
   const searchFromURL = searchParams.get('search');
@@ -13,14 +21,21 @@ function Header({ cart }) {
 
   let totalQuantity = 0;
 
-  cart && cart.forEach((cartItem) => {
-    totalQuantity += cartItem.quantity;
-  })
-
-  const changeSearchText = (event) => {
-    setSearchText(event.target.value);
-    if (event.key === 'Enter') search();
+  if (cart) {
+    cart.forEach((cartItem) => {
+      totalQuantity += cartItem.quantity;
+    })
   }
+  
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchText(event.target.value);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      search();
+    }
+  };
 
   const search = () => {
     navigate(`/?search=${searchText}`);
@@ -38,8 +53,8 @@ function Header({ cart }) {
       </div>
 
       <div className="middle-section">
-        <input className="search-bar" type="text" placeholder="Search" 
-          value={searchText} onChange={changeSearchText} onKeyDown={changeSearchText}/>
+        <input className="search-bar" type="text" placeholder="Search"
+          value={searchText} onChange={handleInputChange} onKeyDown={handleKeyDown} />
 
         <button className="search-button" onClick={search} >
           <img className="search-icon" src="images/icons/search-icon.png" />
