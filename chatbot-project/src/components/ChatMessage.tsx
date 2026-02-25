@@ -2,7 +2,12 @@ import RobotProfileImage from '../assets/robot.png'
 import UserProfileImage from '../assets/user.png'
 import './ChatMessage.css'
 
-function ChatMessage({message, sender}){
+type ChatMessageProps = {
+  message: string,
+  sender: string
+}
+
+function ChatMessage({message, sender} : ChatMessageProps){
   return (
     <div className={
       sender == 'robot' ? 

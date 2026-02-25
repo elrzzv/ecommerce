@@ -1,29 +1,37 @@
-import { useState} from 'react'
+import { useState } from 'react'
 import { Chatbot } from 'supersimpledev'
 import './ChatInput.css'
 
-function ChatInput({chatMessages, setChatMessages}) {
+type chatMessagesType = {
+  message: string;
+  sender: string;
+  id: string
+}[]
+
+type ChatInputProps = {
+  chatMessages: chatMessagesType,
+  setChatMessages: (chatMessages: chatMessagesType) => void
+}
+
+function ChatInput({ chatMessages, setChatMessages }: ChatInputProps) {
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  function saveInputText(event){
-    if (event.type === 'change'){
-      setInputText(event.target.value);
-      return;
-    }
-
-    if (event.type === 'keydown'){
-      if (event.key === 'Enter' && !isLoading){
-        sendMessage();
-      }else if (event.key === 'Escape'){
-        setInputText('');
-      }
-      return;
-    }
-    
+  function handleChangeSaveInputText(event: React.ChangeEvent<HTMLInputElement>) {
+    setInputText(event.target.value);
+    return;
   }
 
-  async function sendMessage(){
+  function handleKeyDownSaveInputText(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Enter' && !isLoading) {
+      sendMessage();
+    } else if (event.key === 'Escape') {
+      setInputText('');
+    }
+    return;
+  }
+
+  async function sendMessage() {
     if (isLoading) return;
 
     const newChatMessages = [
@@ -62,15 +70,15 @@ function ChatInput({chatMessages, setChatMessages}) {
 
   return (
     <div className="chat-input-container">
-      <input 
-        placeholder="Send a message to Chatbot" 
-        size="30"
-        onChange={saveInputText}
-        onKeyDown={saveInputText}
+      <input
+        placeholder="Send a message to Chatbot"
+        size={30}
+        onChange={handleChangeSaveInputText}
+        onKeyDown={handleKeyDownSaveInputText}
         value={inputText}
         className="chat-input"
       />
-      
+
       <button onClick={sendMessage} className="send-button">
         Send
       </button>

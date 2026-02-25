@@ -2,9 +2,17 @@ import { useRef, useEffect } from 'react'
 import ChatMessage from './ChatMessage';
 import './ChatMessages.css'
 
-function ChatMessages({chatMessages}){
+type ChatMessagesProps = {
+  chatMessages : {
+    message: string;
+    sender: string;
+    id: string
+  }[]
+}
 
-  const chatMessagesRef = useRef(null);
+function ChatMessages({chatMessages} : ChatMessagesProps){
+
+  const chatMessagesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const containerElem = chatMessagesRef.current;
